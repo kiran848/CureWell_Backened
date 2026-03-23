@@ -4,11 +4,14 @@ const {
     getDoctors, 
     addDoctor,
     updateDoctor,
-    deleteDoctor, } = require("../controllers/DoctorController");
+    deleteDoctor,
+getDoctorByDoctorId,
+ } = require("../controllers/DoctorController");
 
 router.get("/", getDoctors);
 router.post("/", addDoctor);
-router.put("/:id", updateDoctor);
-router.delete("/:id", deleteDoctor);
+router.put("/:doctorId", updateDoctor);
+router.delete("/:doctorId", deleteDoctor);
+router.get("/:doctorId", getDoctorByDoctorId);
 
 module.exports = router;

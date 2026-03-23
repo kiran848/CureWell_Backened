@@ -37,8 +37,8 @@ const updateDoctor = async (req, res) => {
   try {
     const { doctorId, doctorName } = req.body;
 
-    const updatedDoctor = await Doctor.findByIdAndUpdate(
-      req.params.id,
+    const updatedDoctor = await Doctor.findOneAndUpdate(
+      { doctorId: req.params.doctorId },
       { doctorId, doctorName },
       { new: true, runValidators: true }
     );
@@ -56,7 +56,7 @@ const updateDoctor = async (req, res) => {
 // DELETE doctor
 const deleteDoctor = async (req, res) => {
   try {
-    const deletedDoctor = await Doctor.findByIdAndDelete(req.params.id);
+    const deletedDoctor = await Doctor.findOneAndDelete({doctorId:req.params.doctorId,});
 
     if (!deletedDoctor) {
       return res.status(404).json({ message: "Doctor not found" });
@@ -68,11 +68,24 @@ const deleteDoctor = async (req, res) => {
   }
 };
 
+const getDoctorByDoctorId = async (req, res) => {
+  try {
+    const doctor = await Doctor.findOne({ doctorId: req.params.doctorId });
 
+    if (!doctor) {
+      return res.status(404).json({ message: "Doctor not found" });
+    }
+
+    res.status(200).json(doctor);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
 
 module.exports = {
   getDoctors,
   addDoctor,
   updateDoctor,
   deleteDoctor,
+  getDoctorByDoctorId,
 };

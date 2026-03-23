@@ -20,10 +20,10 @@ const surgerySchema = new mongoose.Schema(
       required: true,
     },
     surgeryCategory: {
-      type: String,
-      required: true,
-      trim: true,
-    },
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "Specialization",
+  required: true,
+},
   },
   { timestamps: true }
 );
